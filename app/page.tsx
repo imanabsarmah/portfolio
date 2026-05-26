@@ -1,5 +1,5 @@
 "use client";
-
+import ProjectsSection from "./components/ProjectsSection";
 import { motion } from "framer-motion";
 import { useState } from "react";
 
@@ -235,33 +235,7 @@ export default function Portfolio() {
 
           {/* PROJECTS */}
 
-          <section id="projects" className="mb-32">
-            <h2 className="text-5xl font-black tracking-tight mb-12">
-              Featured Services
-            </h2>
-
-            <div className="grid md:grid-cols-2 gap-8">
-              {projects.map((project) => (
-                <motion.div
-                  whileHover={{ y: -10 }}
-                  key={project.title}
-                  className="border border-white/20 bg-white/40 dark:bg-white/5 backdrop-blur-2xl rounded-[2.5rem] p-10 shadow-2xl"
-                >
-                  <div className="text-sm uppercase tracking-[0.2em] text-neutral-500 dark:text-neutral-400 mb-5">
-                    {project.category}
-                  </div>
-
-                  <h3 className="text-4xl font-black tracking-tight mb-6 leading-tight">
-                    {project.title}
-                  </h3>
-
-                  <p className="text-lg leading-relaxed text-neutral-700 dark:text-neutral-300">
-                    {project.description}
-                  </p>
-                </motion.div>
-              ))}
-            </div>
-          </section>
+          <ProjectsSection />
 
           {/* CTA */}
 
