@@ -6,28 +6,6 @@ import { ArrowUpRight } from "lucide-react";
 const projects = [
   {
     id: 1,
-    title: "Expense Tracker",
-    description:
-      "A personal daily expense tracker that runs entirely in the browser — no login, no installation. Log your spending, categorize it, and see where your money goes.",
-    tags: ["HTML", "JavaScript", "Finance"],
-    category: "Utility",
-    github: "https://github.com/imanabsarmah/expense-tracker",
-    live: "https://imanabsarmah.github.io/expense-tracker/",
-    glyph: "₹",
-  },
-  {
-    id: 2,
-    title: "Hunter vs Blocker",
-    description:
-      "A classic two-player browser game. One hunts, one blocks — real-time local multiplayer built entirely in vanilla HTML and JavaScript.",
-    tags: ["HTML", "JavaScript", "Game"],
-    category: "Game",
-    github: "https://github.com/imanabsarmah/hunter-vs-blocker",
-    live: null,
-    glyph: "H/B",
-  },
-  {
-    id: 3,
     title: "Mark Statement Generator",
     description:
       "Browser-based tool to generate individual student mark statements from a class Excel result sheet. No installation or login required — works entirely offline.",
@@ -38,7 +16,7 @@ const projects = [
     glyph: "A+",
   },
   {
-    id: 4,
+    id: 2,
     title: "Assamese Calendar 2026",
     description:
       "Official GAD Assam holiday list with all 35 gazetted holidays, 39 restricted holidays, Bihu dates, Assamese tithi, and seasonal info — fully offline in the browser.",
