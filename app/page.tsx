@@ -85,6 +85,17 @@ const worlds = [
   },
 ];
 
+const gallery = [
+  { src: "/gallery/markham-valley.svg", place: "Markham Valley", note: "Places that make you feel small, in the best way", href: "https://www.instagram.com/p/Dbv_bAWE3H-/", tall: false },
+  { src: "/gallery/deepor-beel.svg", place: "Deepor Beel", note: "The weekend road home, and its sunsets", href: "https://www.instagram.com/p/DYG5uVsADhy/", tall: true },
+  { src: "/gallery/kaziranga.svg", place: "Kaziranga", note: "Unmatched, every single time", href: "https://www.instagram.com/p/DXhnOuBgbQa/", tall: false },
+  { src: "/gallery/aizawl.svg", place: "Aizawl, Mizoram", note: "A calm hill city to start the year", href: "https://www.instagram.com/p/DS-RxYSDwkJ/", tall: false },
+  { src: "/gallery/concert-guwahati.svg", place: "Guwahati, live", note: "Rock music, full circle — from downloads to front row", href: "https://www.instagram.com/p/Df4DdxHgPyk/", tall: true },
+  { src: "/gallery/haflong.svg", place: "Dima Hasao", note: "Haflong, Tumjang and the hills in between", href: "https://www.instagram.com/p/DRR9MRcD0XB/", tall: false },
+  { src: "/gallery/jaipur.svg", place: "Jaipur", note: "The Pink City, magnificent as promised", href: "https://www.instagram.com/p/DRCwzCaj5c2/", tall: false },
+  { src: "/gallery/amritsar.svg", place: "Amritsar", note: "Golden Temple mornings, Wagah evenings", href: "https://www.instagram.com/p/DRFRDtCj_gw/", tall: false },
+];
+
 const services = [
   {
     icon: Clapperboard,
@@ -532,6 +543,77 @@ export default function Portfolio() {
           </div>
         </section>
 
+
+        {/* ── Book spotlight ───────────────────────────────────── */}
+        <section aria-labelledby="book-heading" className="border-t-2 border-ink bg-cream">
+          <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 sm:px-8 md:py-28 lg:grid-cols-[auto_1fr] lg:gap-20 lg:px-12">
+            <Reveal>
+              <div className="relative mx-auto w-56 sm:w-64 lg:w-72">
+                <div aria-hidden="true" className="absolute inset-0 translate-x-4 translate-y-4 bg-gold" />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/dashavatara-cover.svg"
+                  alt="Front cover of The Dashavatara – The Complete Guide to Vishnu's Ten Avatars by Manabjyoti Sarmah"
+                  width={680}
+                  height={982}
+                  loading="lazy"
+                  className="relative block h-auto w-full border-2 border-ink shadow-[10px_10px_0_0_var(--color-ink)]"
+                />
+              </div>
+            </Reveal>
+            <Reveal delay={0.08}>
+              <p className="font-mono text-[0.7rem] font-semibold tracking-[0.25em] text-vermilion-deep uppercase">
+                The book · eBook &amp; paperback
+              </p>
+              <h2 id="book-heading" className="mt-5 font-serif text-5xl leading-[1.02] font-bold tracking-tight sm:text-6xl">
+                The Dashavatara
+              </h2>
+              <p className="mt-4 font-serif text-xl text-ink/70 italic sm:text-2xl">
+                “Whenever dharma declines and adharma rises, I manifest Myself.”
+                <span className="mt-1 block text-base not-italic">— Bhagavad Gita 4.7</span>
+              </p>
+              <p className="mt-6 max-w-2xl leading-relaxed text-ink/85">
+                The ten incarnations of Lord Vishnu represent a profound spiritual,
+                philosophical, and cultural legacy that has shaped Indian civilization
+                for millennia. From Matsya, who saved life from the great deluge, to
+                Kalki, who will restore righteousness in the times to come, each avatar
+                reflects divine wisdom, cosmic purpose, and timeless values.
+              </p>
+              <ul className="mt-7 grid max-w-2xl gap-3 sm:grid-cols-2">
+                {[
+                  "Stories and symbolism of all ten avatars",
+                  "Philosophy behind each incarnation",
+                  "Impact on art, literature, festivals and traditions",
+                  "The Dashavatara in today's world",
+                ].map((item) => (
+                  <li key={item} className="flex gap-3 leading-relaxed text-ink/85">
+                    <Asterisk aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-vermilion" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-8 max-w-2xl font-serif text-lg text-ink/80 italic">
+                More than mythology — the eternal rhythm of dharma, guiding humanity
+                from darkness to light.
+              </p>
+              <div className="mt-9 flex flex-wrap items-center gap-4">
+                <a
+                  href="https://store.pothi.com/book/manabjyoti-sarmah-the-dashavatara-the-complete-guide-vishnus-ten-avatars/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 border-2 border-ink bg-vermilion px-7 py-4 font-mono text-sm font-bold tracking-[0.15em] text-cream uppercase shadow-[6px_6px_0_0_var(--color-ink)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[9px_9px_0_0_var(--color-ink)]"
+                >
+                  Buy on Pothi.com
+                  <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+                </a>
+                <p className="font-mono text-xs tracking-[0.15em] text-ink/65 uppercase">
+                  Paperback · 241 pages · ₹580 · Ships within India
+                </p>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
         {/* ── Projects ─────────────────────────────────────────── */}
         <div className="border-y-2 border-ink bg-cream-deep/60">
           <ProjectsSection />
@@ -628,6 +710,66 @@ export default function Portfolio() {
           </div>
         </section>
 
+
+        {/* ── Gallery / field notes ────────────────────────────── */}
+        <section id="gallery" aria-labelledby="gallery-heading" className="scroll-mt-24 border-t-2 border-ink bg-cream-deep/60">
+          <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 md:py-28 lg:px-12">
+            <Reveal>
+              <SectionHeading number="04" label="Field notes · @manabsarmah" id="gallery-heading">
+                From my camera roll,{" "}
+                <span className="font-serif font-semibold normal-case italic text-vermilion">
+                  with love.
+                </span>
+              </SectionHeading>
+            </Reveal>
+            <Reveal>
+              <p className="-mt-6 mb-12 max-w-2xl leading-relaxed text-ink/75">
+                Wetlands at sunset, hill towns, national parks and one very loud
+                night in Guwahati. Tap any frame to see the original post on Instagram.
+              </p>
+            </Reveal>
+            <div className="columns-2 gap-5 md:columns-3 xl:columns-4 [&>*]:mb-5">
+              {gallery.map((photo, i) => (
+                <Reveal key={photo.src} delay={(i % 4) * 0.06} className="break-inside-avoid">
+                  <a
+                    href={photo.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${photo.place} — view on Instagram (opens in a new tab)`}
+                    className={`group block border-2 border-ink bg-cream p-2.5 pb-3 shadow-[6px_6px_0_0_var(--color-ink)] transition-all duration-300 hover:-translate-y-1 hover:rotate-0 hover:shadow-[10px_10px_0_0_var(--color-vermilion)] ${i % 2 ? "rotate-[0.7deg]" : "-rotate-[0.7deg]"}`}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={photo.src}
+                      alt={`Instagram photo by Manabjyoti Sarmah — ${photo.place}`}
+                      loading="lazy"
+                      className={`block w-full border border-ink/20 object-cover ${photo.tall ? "aspect-[3/4]" : "aspect-[4/3]"}`}
+                    />
+                    <span className="mt-3 flex items-baseline justify-between gap-2 px-1">
+                      <span className="font-serif text-lg leading-tight font-bold">{photo.place}</span>
+                      <ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0 text-vermilion transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </span>
+                    <span className="mt-1 block px-1 font-serif text-sm text-ink/65 italic">{photo.note}</span>
+                  </a>
+                </Reveal>
+              ))}
+            </div>
+            <Reveal>
+              <p className="mt-10 text-center">
+                <a
+                  href="https://instagram.com/manabsarmah"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 font-mono text-sm font-bold tracking-[0.15em] uppercase underline decoration-vermilion decoration-2 underline-offset-6 transition-opacity hover:opacity-75"
+                >
+                  Follow @manabsarmah on Instagram
+                  <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+                </a>
+              </p>
+            </Reveal>
+          </div>
+        </section>
+
         {/* ── Contact ──────────────────────────────────────────── */}
         <section
           id="contact"
@@ -637,7 +779,7 @@ export default function Portfolio() {
           <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 md:py-28 lg:px-12">
             <Reveal>
               <p className="font-mono text-xs font-semibold tracking-[0.3em] uppercase">
-                04 — Contact
+                05 — Contact
               </p>
               <h2
                 id="contact-heading"
