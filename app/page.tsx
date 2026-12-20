@@ -20,6 +20,17 @@ import {
   Wrench,
 } from "lucide-react";
 import ProjectsSection from "./components/ProjectsSection";
+import {
+  Counter,
+  EASE,
+  Magnetic,
+  MaskedLine,
+  Parallax,
+  ScrollProgress,
+  Ticker,
+  Tilt,
+  WordReveal,
+} from "./components/motion";
 
 const EMAIL = "imanabjyoti@gmail.com";
 const WHATSAPP = "https://wa.me/918723088121";
@@ -174,10 +185,10 @@ function Reveal({
   const reduceMotion = useReducedMotion();
   return (
     <motion.div
-      initial={reduceMotion ? false : { opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={reduceMotion ? false : { opacity: 0, y: 44, scale: 0.985 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.75, delay, ease: EASE }}
       className={className}
     >
       {children}
@@ -198,20 +209,33 @@ function SectionHeading({
   id: string;
   dark?: boolean;
 }) {
+  const reduceMotion = useReducedMotion();
   return (
     <div className="mb-12 md:mb-16">
-      <p
-        className={`font-mono text-xs font-semibold tracking-[0.3em] uppercase ${
+      <motion.p
+        initial={reduceMotion ? false : { opacity: 0, x: -24 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true, margin: "-60px" }}
+        transition={{ duration: 0.6, ease: EASE }}
+        className={`flex items-center gap-3 font-mono text-xs font-semibold tracking-[0.3em] uppercase ${
           dark ? "text-gold" : "text-vermilion-deep"
         }`}
       >
         {number} — {label}
-      </p>
+        <motion.span
+          aria-hidden="true"
+          initial={reduceMotion ? false : { scaleX: 0 }}
+          whileInView={{ scaleX: 1 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.9, delay: 0.15, ease: EASE }}
+          className={`hidden h-0.5 w-14 origin-left min-[480px]:block sm:w-24 ${dark ? "bg-gold" : "bg-vermilion"}`}
+        />
+      </motion.p>
       <h2
         id={id}
-        className="mt-3 text-5xl font-black tracking-tight uppercase sm:text-6xl lg:text-7xl"
+        className="mt-3 text-[clamp(2.35rem,10.5vw,3rem)] leading-[1.02] font-black tracking-tight uppercase sm:text-6xl lg:text-7xl"
       >
-        {children}
+        <MaskedLine>{children}</MaskedLine>
       </h2>
     </div>
   );
@@ -223,6 +247,7 @@ export default function Portfolio() {
 
   return (
     <div className="min-h-screen bg-cream text-ink">
+      <ScrollProgress />
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-[60] focus:bg-ink focus:px-4 focus:py-2 focus:font-mono focus:text-sm focus:text-cream"
@@ -233,35 +258,35 @@ export default function Portfolio() {
       {/* ── Header ─────────────────────────────────────────────── */}
       <header className="sticky top-0 z-50 border-b-2 border-ink bg-cream/95 backdrop-blur-sm">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8 lg:px-12">
-          <a href="#top" className="leading-none">
-            <span className="block text-base font-black tracking-tight uppercase sm:text-lg">
+          <a href="#top" className="min-w-0 leading-none">
+            <span className="block truncate text-[0.9rem] font-black tracking-tight whitespace-nowrap uppercase min-[400px]:text-base lg:text-lg">
               Manabjyoti Sarmah
             </span>
-            <span className="mt-1 block font-mono text-[0.62rem] tracking-[0.25em] text-ink/65 uppercase">
+            <span className="mt-1 hidden font-mono text-[0.62rem] tracking-[0.25em] whitespace-nowrap text-ink/65 uppercase lg:block">
               Guwahati · Assam · 26.14° N, 91.73° E
             </span>
           </a>
-          <nav aria-label="Primary" className="flex items-center gap-5 sm:gap-8">
-            <ul className="hidden items-center gap-7 font-mono text-[0.8rem] font-semibold tracking-[0.15em] uppercase md:flex">
+          <nav aria-label="Primary" className="flex shrink-0 items-center gap-3 sm:gap-8">
+            <ul className="hidden items-center gap-5 font-mono text-[0.8rem] font-semibold tracking-[0.15em] uppercase md:flex lg:gap-7">
               <li>
-                <a href="#worlds" className="transition-colors hover:text-vermilion-deep">
+                <a href="#worlds" className="link-sweep transition-colors hover:text-vermilion-deep">
                   Worlds
                 </a>
               </li>
               <li>
-                <a href="#projects" className="transition-colors hover:text-vermilion-deep">
+                <a href="#projects" className="link-sweep transition-colors hover:text-vermilion-deep">
                   Projects
                 </a>
               </li>
               <li>
-                <a href="#services" className="transition-colors hover:text-vermilion-deep">
+                <a href="#services" className="link-sweep transition-colors hover:text-vermilion-deep">
                   Services
                 </a>
               </li>
             </ul>
             <a
               href="#contact"
-              className="inline-flex items-center gap-1.5 border-2 border-ink bg-ink px-4 py-2 font-mono text-[0.8rem] font-semibold tracking-[0.15em] text-cream uppercase shadow-[4px_4px_0_0_var(--color-vermilion)] transition-all hover:-translate-y-0.5 hover:shadow-[6px_6px_0_0_var(--color-vermilion)]"
+              className="inline-flex items-center gap-1.5 border-2 border-ink bg-ink px-3 py-2 sm:px-4 font-mono text-[0.75rem] sm:text-[0.8rem] font-semibold tracking-[0.15em] text-cream uppercase shadow-[4px_4px_0_0_var(--color-vermilion)] transition-all hover:-translate-y-0.5 hover:shadow-[6px_6px_0_0_var(--color-vermilion)] active:translate-y-0.5 active:shadow-[2px_2px_0_0_var(--color-vermilion)]"
             >
               Contact
               <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
@@ -289,32 +314,47 @@ export default function Portfolio() {
               </p>
             </motion.div>
 
-            <div className="mt-10 grid items-start gap-12 lg:grid-cols-[1.55fr_1fr] lg:gap-10">
-              <motion.div
-                initial={reduceMotion ? false : { opacity: 0, y: 36 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-              >
+            <div className="mt-10 grid items-start gap-12 lg:grid-cols-[1.55fr_1fr] lg:gap-10 [&>*]:min-w-0">
+              <div>
                 <h1
                   id="hero-heading"
-                  className="text-[13.2vw] leading-[0.88] font-black tracking-[-0.02em] uppercase sm:text-[11vw] lg:text-[7.6rem] xl:text-[8.6rem]"
+                  className="text-[12.2vw] leading-[0.92] font-black tracking-[-0.02em] uppercase sm:text-[11vw] lg:text-[min(6.6vw,6.1rem)]"
                 >
-                  Manab
-                  <span className="text-vermilion">jyoti</span>
-                  <span className="text-outline block">Sarmah</span>
+                  <MaskedLine delay={0.05}>
+                    Manab<span className="text-vermilion">jyoti</span>
+                  </MaskedLine>
+                  <MaskedLine delay={0.18}>
+                    <span className="text-outline">Sarmah</span>
+                  </MaskedLine>
                 </h1>
-                <p className="mt-6 font-serif text-2xl font-semibold italic sm:text-3xl">
+                <motion.p
+                  initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.7, delay: 0.42, ease: EASE }}
+                  className="mt-6 font-serif text-2xl font-semibold italic sm:text-3xl"
+                >
                   Systems that run a school.{" "}
                   <span className="text-vermilion-deep">Stories that carry a region.</span>
-                </p>
-                <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink/80">
+                </motion.p>
+                <motion.p
+                  initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.7, delay: 0.54, ease: EASE }}
+                  className="mt-6 max-w-2xl text-lg leading-relaxed text-ink/80"
+                >
                   Examination In-Charge, IT &amp; Communication Coordinator,
                   designer, editor, and digital solutions creator — focused on
                   modern education systems, automation, branding, and
                   AI-powered media, from Guwahati on the Brahmaputra.
-                </p>
+                </motion.p>
 
-                <div className="mt-9 flex flex-wrap gap-4">
+                <motion.div
+                  initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.7, delay: 0.66, ease: EASE }}
+                  className="mt-9 flex flex-wrap gap-4"
+                >
+                  <Magnetic>
                   <a
                     href={WHATSAPP}
                     target="_blank"
@@ -324,6 +364,8 @@ export default function Portfolio() {
                     <MessageCircle aria-hidden="true" className="h-5 w-5" />
                     Start a conversation
                   </a>
+                  </Magnetic>
+                  <Magnetic>
                   <a
                     href="/resume.pdf"
                     download
@@ -332,9 +374,16 @@ export default function Portfolio() {
                     <Download aria-hidden="true" className="h-5 w-5" />
                     Download résumé
                   </a>
-                </div>
+                  </Magnetic>
+                </motion.div>
 
-                <ul aria-label="Social profiles" className="mt-9 flex flex-wrap gap-x-7 gap-y-2">
+                <motion.ul
+                  initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.7, delay: 0.8, ease: EASE }}
+                  aria-label="Social profiles"
+                  className="mt-9 flex flex-wrap gap-x-7 gap-y-2"
+                >
                   {socials.map((social) => (
                     <li key={social.label}>
                       <a
@@ -342,37 +391,46 @@ export default function Portfolio() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`${social.label} (opens in a new tab)`}
-                        className="inline-flex items-center gap-1 font-mono text-sm font-semibold tracking-[0.15em] uppercase underline decoration-vermilion decoration-2 underline-offset-5 transition-colors hover:text-vermilion-deep"
+                        className="inline-flex items-center gap-1 font-mono text-sm font-semibold tracking-[0.15em] uppercase underline decoration-vermilion decoration-2 underline-offset-5 transition-all hover:-translate-y-0.5 hover:text-vermilion-deep"
                       >
                         {social.label}
                         <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
                       </a>
                     </li>
                   ))}
-                </ul>
-              </motion.div>
+                </motion.ul>
+              </div>
 
               {/* Editorial portrait */}
               <motion.figure
-                initial={reduceMotion ? false : { opacity: 0, y: 36, rotate: 2 }}
+                initial={reduceMotion ? false : { opacity: 0, y: 44, rotate: 2.5 }}
                 animate={{ opacity: 1, y: 0, rotate: 0 }}
-                transition={{ duration: 0.75, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-                className="relative mx-auto w-full max-w-md lg:mt-4"
+                transition={{ duration: 0.9, delay: 0.3, ease: EASE }}
+                className="group relative mx-auto w-full max-w-md lg:mt-4"
               >
                 <div
                   aria-hidden="true"
-                  className="absolute -inset-0 translate-x-4 translate-y-4 border-2 border-ink bg-gold"
+                  className="absolute -inset-0 translate-x-4 translate-y-4 border-2 border-ink bg-gold transition-transform duration-500 ease-out group-hover:translate-x-6 group-hover:translate-y-6"
                 />
                 <div className="relative border-2 border-ink bg-ink">
-                  <div className="relative aspect-[4/5] overflow-hidden">
+                  <motion.div
+                    initial={reduceMotion ? false : { clipPath: "inset(100% 0% 0% 0%)" }}
+                    animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
+                    transition={{ duration: 1.05, delay: 0.45, ease: EASE }}
+                    className="relative aspect-[4/5] overflow-hidden"
+                  >
+                    <Parallax distance={26} className="absolute -inset-y-8 inset-x-0">
+                      <div className="relative h-full w-full">
                     <Image
                       src="/profile.jpg"
                       alt="Portrait of Manabjyoti Sarmah"
                       fill
                       priority
                       sizes="(max-width: 1024px) 90vw, 420px"
-                      className="object-cover object-top"
+                      className="scale-[1.12] object-cover object-top"
                     />
+                      </div>
+                    </Parallax>
                     <div
                       aria-hidden="true"
                       className="absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-transparent"
@@ -380,7 +438,7 @@ export default function Portfolio() {
                     <p className="absolute bottom-4 left-4 font-mono text-[0.65rem] font-semibold tracking-[0.3em] text-cream uppercase">
                       From Guwahati — Assam
                     </p>
-                  </div>
+                  </motion.div>
                   <figcaption className="flex items-center justify-between gap-3 px-4 py-3 text-cream">
                     <span className="font-serif text-lg font-semibold italic">
                       Manab, in his element
@@ -395,7 +453,7 @@ export default function Portfolio() {
                 {/* Rotating badge */}
                 <div
                   aria-hidden="true"
-                  className="absolute -top-8 -left-4 hidden h-28 w-28 sm:block lg:-left-10"
+                  className="badge-float absolute -top-8 -left-4 hidden h-28 w-28 sm:block lg:-left-10"
                 >
                   <div className="spin-slow relative h-full w-full">
                     <svg viewBox="0 0 100 100" className="h-full w-full">
@@ -420,53 +478,36 @@ export default function Portfolio() {
             </div>
 
             {/* Stats strip */}
-            <dl className="mt-16 grid grid-cols-1 border-2 border-ink bg-cream shadow-[8px_8px_0_0_var(--color-ink)] sm:grid-cols-3">
+            <Reveal className="mt-16">
+            <dl className="grid grid-cols-1 border-2 border-ink bg-cream shadow-[8px_8px_0_0_var(--color-ink)] transition-shadow duration-500 hover:shadow-[12px_12px_0_0_var(--color-vermilion)] sm:grid-cols-3">
               {[
-                ["9+", "Years of experience"],
-                ["50+", "Creative projects"],
-                ["4", "Worlds, one desk — school, platform, book, climate"],
-              ].map(([value, label], i) => (
+                { value: 9, suffix: "+", label: "Years of experience" },
+                { value: 50, suffix: "+", label: "Creative projects" },
+                { value: 4, suffix: "", label: "Worlds, one desk — school, platform, book, climate" },
+              ].map((stat, i) => (
                 <div
-                  key={label}
-                  className={`flex flex-col px-6 py-6 sm:px-8 ${i > 0 ? "border-t-2 border-ink sm:border-t-0 sm:border-l-2" : ""}`}
+                  key={stat.label}
+                  className={`group flex flex-col px-6 py-6 transition-colors duration-300 hover:bg-cream-deep/70 sm:px-8 ${i > 0 ? "border-t-2 border-ink sm:border-t-0 sm:border-l-2" : ""}`}
                 >
-                  <dt className="order-2 mt-1 block text-sm leading-snug text-ink/70">{label}</dt>
-                  <dd className="order-1 font-serif text-5xl font-black">
-                    {value}
+                  <dt className="order-2 mt-1 block text-sm leading-snug text-ink/70">{stat.label}</dt>
+                  <dd className="order-1 font-serif text-5xl font-black tabular-nums transition-transform duration-300 group-hover:-translate-y-1">
+                    <Counter value={stat.value} suffix={stat.suffix} />
                     <span className="text-vermilion">.</span>
                   </dd>
                 </div>
               ))}
             </dl>
+            </Reveal>
 
             <p className="mt-10 flex items-center gap-2 font-mono text-xs tracking-[0.25em] text-ink/60 uppercase">
-              <ArrowDown aria-hidden="true" className="h-4 w-4 text-vermilion" />
+              <ArrowDown aria-hidden="true" className="cue-bounce h-4 w-4 text-vermilion" />
               Scroll — the worlds below
             </p>
           </div>
         </section>
 
         {/* ── Ticker ───────────────────────────────────────────── */}
-        <div
-          aria-hidden="true"
-          className="overflow-hidden border-y-2 border-ink bg-vermilion py-3 text-cream"
-        >
-          <div className="marquee-track flex w-max items-center">
-            {[0, 1].map((copy) => (
-              <div key={copy} className="flex items-center">
-                {tickerItems.map((item) => (
-                  <span
-                    key={`${copy}-${item}`}
-                    className="flex items-center gap-6 pr-6 font-mono text-sm font-semibold tracking-[0.25em] whitespace-nowrap uppercase"
-                  >
-                    {item}
-                    <Asterisk className="h-5 w-5 text-gold" />
-                  </span>
-                ))}
-              </div>
-            ))}
-          </div>
-        </div>
+        <Ticker items={tickerItems} />
 
         {/* ── Worlds ───────────────────────────────────────────── */}
         <section id="worlds" aria-labelledby="worlds-heading" className="scroll-mt-24">
@@ -486,16 +527,16 @@ export default function Portfolio() {
                 return (
                   <Reveal key={world.index} delay={(i % 2) * 0.08} className="h-full">
                     <article
-                      className={`group relative flex h-full flex-col overflow-hidden border-2 border-ink p-7 shadow-[6px_6px_0_0_var(--color-ink)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[10px_10px_0_0_var(--color-ink)] sm:p-9 ${world.theme}`}
+                      className={`group relative flex h-full flex-col overflow-hidden border-2 border-ink p-6 shadow-[6px_6px_0_0_var(--color-ink)] transition-all duration-300 hover:-translate-x-0.5 hover:-translate-y-1.5 hover:shadow-[11px_11px_0_0_var(--color-ink)] active:translate-y-0 sm:p-9 ${world.theme}`}
                     >
                       <span
                         aria-hidden="true"
-                        className="pointer-events-none absolute -top-4 right-3 font-serif text-[7rem] leading-none font-black opacity-[0.13] italic select-none"
+                        className="pointer-events-none absolute -top-4 right-3 font-serif text-[7rem] leading-none font-black opacity-[0.13] italic transition-all duration-500 select-none group-hover:-translate-y-2 group-hover:opacity-[0.22]"
                       >
                         {world.index}
                       </span>
                       <div className="relative flex items-center gap-3">
-                        <span className="flex h-11 w-11 items-center justify-center border-2 border-current">
+                        <span className="flex h-11 w-11 items-center justify-center border-2 border-current transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110">
                           <Icon aria-hidden="true" className="h-5 w-5" />
                         </span>
                         <p className="font-mono text-[0.7rem] font-semibold tracking-[0.25em] uppercase opacity-80">
@@ -515,7 +556,7 @@ export default function Portfolio() {
                         {world.tags.map((tag) => (
                           <li
                             key={tag}
-                            className={`border px-3 py-1 font-mono text-[0.65rem] font-semibold tracking-[0.18em] uppercase ${world.chip}`}
+                            className={`border px-3 py-1 font-mono text-[0.65rem] font-semibold tracking-[0.18em] uppercase transition-transform duration-300 hover:-translate-y-0.5 ${world.chip}`}
                           >
                             {tag}
                           </li>
@@ -548,7 +589,8 @@ export default function Portfolio() {
         <section aria-labelledby="book-heading" className="border-t-2 border-ink bg-cream">
           <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 sm:px-8 md:py-28 lg:grid-cols-[auto_1fr] lg:gap-20 lg:px-12">
             <Reveal>
-              <div className="relative mx-auto w-56 sm:w-64 lg:w-72">
+              <Parallax distance={30}>
+              <Tilt max={6} className="relative mx-auto w-52 min-[400px]:w-56 sm:w-64 lg:w-72">
                 <div aria-hidden="true" className="absolute inset-0 translate-x-4 translate-y-4 bg-gold" />
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -559,13 +601,14 @@ export default function Portfolio() {
                   loading="lazy"
                   className="relative block h-auto w-full border-2 border-ink shadow-[10px_10px_0_0_var(--color-ink)]"
                 />
-              </div>
+              </Tilt>
+              </Parallax>
             </Reveal>
             <Reveal delay={0.08}>
               <p className="font-mono text-[0.7rem] font-semibold tracking-[0.25em] text-vermilion-deep uppercase">
                 The book · eBook &amp; paperback
               </p>
-              <h2 id="book-heading" className="mt-5 font-serif text-5xl leading-[1.02] font-bold tracking-tight sm:text-6xl">
+              <h2 id="book-heading" className="mt-5 font-serif text-[clamp(2.5rem,11vw,3rem)] leading-[1.02] font-bold tracking-tight sm:text-6xl">
                 The Dashavatara
               </h2>
               <p className="mt-4 font-serif text-xl text-ink/70 italic sm:text-2xl">
@@ -586,8 +629,8 @@ export default function Portfolio() {
                   "Impact on art, literature, festivals and traditions",
                   "The Dashavatara in today's world",
                 ].map((item) => (
-                  <li key={item} className="flex gap-3 leading-relaxed text-ink/85">
-                    <Asterisk aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-vermilion" />
+                  <li key={item} className="group flex gap-3 leading-relaxed text-ink/85 transition-transform duration-300 hover:translate-x-1.5">
+                    <Asterisk aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-vermilion transition-transform duration-500 group-hover:rotate-90" />
                     {item}
                   </li>
                 ))}
@@ -597,6 +640,7 @@ export default function Portfolio() {
                 from darkness to light.
               </p>
               <div className="mt-9 flex flex-wrap items-center gap-4">
+                <Magnetic>
                 <a
                   href="https://store.pothi.com/book/manabjyoti-sarmah-the-dashavatara-the-complete-guide-vishnus-ten-avatars/"
                   target="_blank"
@@ -604,8 +648,9 @@ export default function Portfolio() {
                   className="inline-flex items-center gap-2 border-2 border-ink bg-vermilion px-7 py-4 font-mono text-sm font-bold tracking-[0.15em] text-cream uppercase shadow-[6px_6px_0_0_var(--color-ink)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[9px_9px_0_0_var(--color-ink)]"
                 >
                   Buy on Pothi.com
-                  <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+                  <ArrowUpRight aria-hidden="true" className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
                 </a>
+                </Magnetic>
                 <p className="font-mono text-xs tracking-[0.15em] text-ink/65 uppercase">
                   Paperback · 241 pages · ₹580 · Ships within India
                 </p>
@@ -620,7 +665,7 @@ export default function Portfolio() {
         </div>
 
         {/* ── Services ─────────────────────────────────────────── */}
-        <section id="services" aria-labelledby="services-heading" className="scroll-mt-24 bg-ink text-cream">
+        <section id="services" aria-labelledby="services-heading" className="on-ink scroll-mt-24 bg-ink text-cream">
           <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 md:py-28 lg:px-12">
             <Reveal>
               <SectionHeading number="03" label="What I can do for you" id="services-heading" dark>
@@ -637,24 +682,24 @@ export default function Portfolio() {
                 return (
                   <li key={service.title}>
                     <Reveal delay={i * 0.05}>
-                      <div className="group grid gap-4 border-b-2 border-cream/25 py-8 transition-colors duration-300 hover:bg-cream/[0.04] sm:grid-cols-[auto_1fr_auto] sm:items-center sm:gap-8 sm:px-4">
+                      <div className="group grid gap-4 border-b-2 border-cream/25 px-2 py-8 transition-all duration-300 hover:bg-cream/[0.04] sm:grid-cols-[auto_1fr_auto] sm:items-center sm:gap-8 sm:px-4">
                         <span className="flex items-center gap-4">
-                          <span className="font-serif text-3xl font-black text-vermilion italic">
+                          <span className="font-serif text-3xl font-black text-vermilion italic transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110">
                             {String(i + 1).padStart(2, "0")}
                           </span>
-                          <span className="flex h-12 w-12 items-center justify-center border-2 border-cream/40 text-gold transition-colors group-hover:border-gold">
+                          <span className="flex h-12 w-12 items-center justify-center border-2 border-cream/40 text-gold transition-all duration-500 group-hover:rotate-[-8deg] group-hover:border-gold group-hover:bg-gold group-hover:text-ink">
                             <Icon aria-hidden="true" className="h-5 w-5" />
                           </span>
                         </span>
                         <span>
-                          <h3 className="font-serif text-3xl font-bold tracking-tight sm:text-4xl">
+                          <h3 className="font-serif text-[1.7rem] leading-tight font-bold tracking-tight transition-transform duration-300 group-hover:translate-x-2 sm:text-4xl">
                             {service.title}
                           </h3>
                           <span className="mt-2 block max-w-2xl leading-relaxed text-cream/75">
                             {service.body}
                           </span>
                         </span>
-                        <span className="font-mono text-[0.7rem] font-semibold tracking-[0.25em] text-gold uppercase sm:text-right">
+                        <span className="font-mono text-[0.7rem] font-semibold tracking-[0.25em] text-gold uppercase transition-transform duration-300 group-hover:-translate-x-1 sm:text-right">
                           {service.category}
                         </span>
                       </div>
@@ -678,7 +723,7 @@ export default function Portfolio() {
                       {group.skills.map((skill) => (
                         <li
                           key={skill}
-                          className="border-b border-cream/20 py-3 text-lg font-medium transition-colors hover:text-gold"
+                          className="border-b border-cream/20 py-3 text-lg font-medium transition-all duration-300 hover:translate-x-2 hover:border-gold/60 hover:text-gold"
                         >
                           {skill}
                         </li>
@@ -695,13 +740,18 @@ export default function Portfolio() {
         <section aria-label="Working philosophy" className="paper">
           <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 md:py-28 lg:px-12">
             <Reveal>
-              <p className="max-w-5xl font-serif text-4xl leading-[1.15] font-semibold tracking-tight sm:text-5xl lg:text-6xl">
-                A school runs on systems. A region runs on{" "}
-                <span className="text-vermilion italic">stories</span>. I spend
-                my days building both —{" "}
-                <span className="underline decoration-gold decoration-[0.08em] underline-offset-8">
-                  carefully, and in public.
-                </span>
+              <p className="max-w-5xl font-serif text-[2rem] leading-[1.18] font-semibold tracking-tight sm:text-5xl lg:text-6xl">
+                <WordReveal
+                  segments={[
+                    { text: "A school runs on systems. A region runs on" },
+                    { text: "stories.", className: "text-vermilion italic" },
+                    { text: "I spend my days building both —" },
+                    {
+                      text: "carefully, and in public.",
+                      className: "underline decoration-gold decoration-[0.08em] underline-offset-8",
+                    },
+                  ]}
+                />
               </p>
               <p className="mt-8 font-mono text-xs tracking-[0.3em] text-ink/60 uppercase">
                 — Manabjyoti Sarmah, Guwahati
@@ -728,7 +778,7 @@ export default function Portfolio() {
                 night in Guwahati. Tap any frame to see the original post on Instagram.
               </p>
             </Reveal>
-            <div className="columns-2 gap-5 md:columns-3 xl:columns-4 [&>*]:mb-5">
+            <div className="columns-2 gap-3.5 min-[480px]:gap-5 md:columns-3 xl:columns-4 [&>*]:mb-3.5 min-[480px]:[&>*]:mb-5">
               {gallery.map((photo, i) => (
                 <Reveal key={photo.src} delay={(i % 4) * 0.06} className="break-inside-avoid">
                   <a
@@ -736,17 +786,19 @@ export default function Portfolio() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${photo.place} — view on Instagram (opens in a new tab)`}
-                    className={`group block border-2 border-ink bg-cream p-2.5 pb-3 shadow-[6px_6px_0_0_var(--color-ink)] transition-all duration-300 hover:-translate-y-1 hover:rotate-0 hover:shadow-[10px_10px_0_0_var(--color-vermilion)] ${i % 2 ? "rotate-[0.7deg]" : "-rotate-[0.7deg]"}`}
+                    className={`group block border-2 border-ink bg-cream p-2 pb-3 shadow-[5px_5px_0_0_var(--color-ink)] transition-all duration-500 ease-out hover:z-10 hover:-translate-y-1.5 hover:rotate-0 hover:scale-[1.02] hover:shadow-[10px_10px_0_0_var(--color-vermilion)] focus-visible:rotate-0 active:scale-[0.98] sm:p-2.5 sm:shadow-[6px_6px_0_0_var(--color-ink)] ${i % 2 ? "rotate-[0.7deg]" : "-rotate-[0.7deg]"}`}
                   >
+                    <span className="block overflow-hidden">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={photo.src}
                       alt={`Instagram photo by Manabjyoti Sarmah — ${photo.place}`}
                       loading="lazy"
-                      className={`block w-full border border-ink/20 object-cover ${photo.tall ? "aspect-[3/4]" : "aspect-[4/3]"}`}
+                      className={`block w-full border border-ink/20 object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06] ${photo.tall ? "aspect-[3/4]" : "aspect-[4/3]"}`}
                     />
+                    </span>
                     <span className="mt-3 flex items-baseline justify-between gap-2 px-1">
-                      <span className="font-serif text-lg leading-tight font-bold">{photo.place}</span>
+                      <span className="font-serif text-base leading-tight font-bold transition-colors group-hover:text-vermilion-deep sm:text-lg">{photo.place}</span>
                       <ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0 text-vermilion transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </span>
                     <span className="mt-1 block px-1 font-serif text-sm text-ink/65 italic">{photo.note}</span>
@@ -774,7 +826,7 @@ export default function Portfolio() {
         <section
           id="contact"
           aria-labelledby="contact-heading"
-          className="scroll-mt-24 border-t-2 border-ink bg-vermilion text-cream"
+          className="on-vermilion scroll-mt-24 overflow-hidden border-t-2 border-ink bg-vermilion text-cream"
         >
           <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 md:py-28 lg:px-12">
             <Reveal>
@@ -783,13 +835,17 @@ export default function Portfolio() {
               </p>
               <h2
                 id="contact-heading"
-                className="mt-4 text-[13vw] leading-[0.9] font-black tracking-[-0.02em] uppercase sm:text-7xl lg:text-8xl"
+                className="mt-4 text-[13vw] leading-[0.95] font-black tracking-[-0.02em] uppercase sm:text-7xl lg:text-8xl"
               >
-                Let’s build
-                <span className="text-outline-cream block">something</span>
-                <span className="font-serif font-semibold normal-case italic">
-                  that lasts.
-                </span>
+                <MaskedLine>Let’s build</MaskedLine>
+                <MaskedLine delay={0.12}>
+                  <span className="text-outline-cream">something</span>
+                </MaskedLine>
+                <MaskedLine delay={0.24}>
+                  <span className="font-serif font-semibold normal-case italic">
+                    that lasts.
+                  </span>
+                </MaskedLine>
               </h2>
               <p className="mt-8 max-w-2xl text-lg leading-relaxed text-cream/90">
                 Available for freelance work, creative collaborations,
@@ -798,6 +854,7 @@ export default function Portfolio() {
               </p>
 
               <div className="mt-10 flex flex-wrap gap-4">
+                <Magnetic>
                 <a
                   href={`mailto:${EMAIL}`}
                   className="inline-flex items-center gap-2 border-2 border-ink bg-ink px-6 py-3.5 font-mono text-sm font-semibold tracking-[0.12em] text-cream uppercase shadow-[6px_6px_0_0_var(--color-gold)] transition-all hover:-translate-y-0.5 hover:shadow-[8px_8px_0_0_var(--color-gold)]"
@@ -805,6 +862,8 @@ export default function Portfolio() {
                   <Mail aria-hidden="true" className="h-5 w-5" />
                   Email me
                 </a>
+                </Magnetic>
+                <Magnetic>
                 <a
                   href={WHATSAPP}
                   target="_blank"
@@ -814,6 +873,8 @@ export default function Portfolio() {
                   <MessageCircle aria-hidden="true" className="h-5 w-5" />
                   WhatsApp
                 </a>
+                </Magnetic>
+                <Magnetic>
                 <a
                   href="/resume.pdf"
                   download
@@ -822,12 +883,13 @@ export default function Portfolio() {
                   <Download aria-hidden="true" className="h-5 w-5" />
                   Résumé
                 </a>
+                </Magnetic>
               </div>
 
               <p className="mt-10">
                 <a
                   href={`mailto:${EMAIL}`}
-                  className="font-serif text-2xl font-semibold break-all italic underline decoration-gold decoration-2 underline-offset-6 transition-opacity hover:opacity-85 sm:text-3xl"
+                  className="link-sweep font-serif text-[1.35rem] font-semibold break-all italic underline decoration-gold decoration-2 underline-offset-6 transition-opacity hover:opacity-85 sm:text-3xl"
                 >
                   {EMAIL}
                 </a>
@@ -838,8 +900,8 @@ export default function Portfolio() {
       </main>
 
       {/* ── Footer ─────────────────────────────────────────────── */}
-      <footer className="bg-ink text-cream">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-8 gap-y-5 px-5 py-10 sm:px-8 lg:px-12">
+      <footer className="on-ink bg-ink text-cream">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-8 gap-y-5 px-5 pt-10 pb-28 sm:px-8 sm:pb-10 lg:px-12">
           <div>
             <p className="text-lg font-black tracking-tight uppercase">
               Manabjyoti Sarmah
@@ -856,7 +918,7 @@ export default function Portfolio() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${social.label} (opens in a new tab)`}
-                  className="inline-flex items-center gap-1 font-mono text-sm font-semibold tracking-[0.15em] uppercase underline decoration-vermilion decoration-2 underline-offset-5 transition-colors hover:text-gold"
+                  className="inline-flex items-center gap-1 font-mono text-sm font-semibold tracking-[0.15em] uppercase underline decoration-vermilion decoration-2 underline-offset-5 transition-all hover:-translate-y-0.5 hover:text-gold"
                 >
                   {social.label}
                   <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
@@ -872,16 +934,19 @@ export default function Portfolio() {
       </footer>
 
       {/* Floating WhatsApp */}
-      <a
+      <motion.a
+        initial={reduceMotion ? false : { opacity: 0, y: 32, scale: 0.9 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.7, delay: 1.15, ease: EASE }}
         href={WHATSAPP}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with Manabjyoti Sarmah on WhatsApp (opens in a new tab)"
-        className="fixed right-5 bottom-5 z-50 inline-flex items-center gap-2 border-2 border-ink bg-gold px-4 py-3 font-mono text-xs font-bold tracking-[0.15em] text-ink uppercase shadow-[5px_5px_0_0_var(--color-ink)] transition-all hover:-translate-y-0.5 hover:shadow-[7px_7px_0_0_var(--color-ink)]"
+        className="float-soft fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 inline-flex items-center gap-2 border-2 border-ink bg-gold px-3.5 py-3 font-mono text-xs font-bold tracking-[0.15em] text-ink uppercase shadow-[5px_5px_0_0_var(--color-ink)] transition-shadow hover:shadow-[7px_7px_0_0_var(--color-ink)] active:shadow-[2px_2px_0_0_var(--color-ink)] sm:right-5 sm:px-4"
       >
         <MessageCircle aria-hidden="true" className="h-5 w-5" />
         WhatsApp
-      </a>
+      </motion.a>
     </div>
   );
 }

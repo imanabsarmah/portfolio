@@ -16,6 +16,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* Rotated prints / badge must never create a horizontal scrollbar */
+  overflow-x: clip;
 }
 
 body {
@@ -23,6 +25,42 @@ body {
   color: var(--color-ink);
   font-family: var(--font-archivo), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+/* Slow-drifting film grain over the whole page (very subtle) */
+body::after {
+  content: "";
+  position: fixed;
+  inset: -60px;
+  z-index: 65;
+  pointer-events: none;
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    rgba(23, 18, 13, 0.16) 1px,
+    transparent 0
+  );
+  background-size: 5px 5px;
+  opacity: 0.05;
+  animation: grain-drift 9s steps(6) infinite;
+}
+@keyframes grain-drift {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-18px, 10px);
+  }
+  40% {
+    transform: translate(12px, -14px);
+  }
+  60% {
+    transform: translate(-10px, -8px);
+  }
+  80% {
+    transform: translate(16px, 12px);
+  }
 }
 
 ::selection {
@@ -34,6 +72,33 @@ body {
   outline: 3px solid var(--color-vermilion);
   outline-offset: 3px;
   border-radius: 2px;
+}
+/* Gold focus ring where vermilion would disappear into the background */
+.on-vermilion :focus-visible,
+.on-ink :focus-visible {
+  outline-color: var(--color-gold);
+}
+
+/* Underline sweep for nav / text links */
+.link-sweep {
+  position: relative;
+}
+.link-sweep::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.link-sweep:hover::after,
+.link-sweep:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
 }
 
 /* Outlined display type */
@@ -52,7 +117,7 @@ body {
   }
 }
 
-/* Subtle paper grain for cream sections */
+/* Subtle paper grain for cream sections, drifting almost imperceptibly */
 .paper {
   background-image: radial-gradient(
       circle at 1px 1px,
@@ -60,20 +125,15 @@ body {
       transparent 0
     );
   background-size: 22px 22px;
+  animation: paper-drift 26s linear infinite;
 }
-
-/* Marquee ticker */
-@keyframes marquee {
+@keyframes paper-drift {
   from {
-    transform: translateX(0);
+    background-position: 0 0;
   }
   to {
-    transform: translateX(-50%);
+    background-position: 22px 44px;
   }
-}
-.marquee-track {
-  animation: marquee 28s linear infinite;
-  will-change: transform;
 }
 
 /* Slow-spinning circular badge */
@@ -87,6 +147,56 @@ body {
 }
 .spin-slow {
   animation: spin-slow 18s linear infinite;
+}
+/* Badge gently floats while its ring rotates; pauses on hover */
+@keyframes badge-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(3deg);
+  }
+}
+.badge-float {
+  animation: badge-float 5.5s ease-in-out infinite;
+}
+.badge-float:hover .spin-slow {
+  animation-play-state: paused;
+}
+
+/* Scroll cue arrow */
+@keyframes cue-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(6px);
+    opacity: 0.55;
+  }
+}
+.cue-bounce {
+  animation: cue-bounce 1.9s ease-in-out infinite;
+}
+
+/* Floating WhatsApp button idle float */
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+.float-soft {
+  animation: float-soft 4.5s ease-in-out infinite;
+}
+.float-soft:hover,
+.float-soft:focus-visible {
+  animation-play-state: paused;
 }
 
 /* Pulsing availability dot */
@@ -107,14 +217,26 @@ body {
   html {
     scroll-behavior: auto;
   }
-  .marquee-track,
   .spin-slow,
-  .pulse-dot {
+  .pulse-dot,
+  .paper,
+  .badge-float,
+  .cue-bounce,
+  .float-soft {
     animation: none;
+  }
+  body::after {
+    animation: none;
+    opacity: 0.03;
+  }
+  .link-sweep::after {
+    transition: none;
   }
   *,
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }
