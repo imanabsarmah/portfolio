@@ -1,26 +1,120 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-cream: #f4ede1;
+  --color-cream-deep: #eadfc9;
+  --color-ink: #17120d;
+  --color-ink-soft: #2a2119;
+  --color-vermilion: #c7331b;
+  --color-vermilion-deep: #a32712;
+  --color-gold: #d9a441;
+  --color-gold-deep: #8a6100;
+  --font-sans: var(--font-archivo);
+  --font-serif: var(--font-fraunces);
+  --font-mono: var(--font-plex-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-vermilion);
+  color: var(--color-cream);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-vermilion);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Outlined display type */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--color-ink);
+}
+.text-outline-cream {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--color-cream);
+}
+@media (max-width: 640px) {
+  .text-outline,
+  .text-outline-cream {
+    -webkit-text-stroke-width: 1.3px;
+  }
+}
+
+/* Subtle paper grain for cream sections */
+.paper {
+  background-image: radial-gradient(
+      circle at 1px 1px,
+      rgba(23, 18, 13, 0.055) 1px,
+      transparent 0
+    );
+  background-size: 22px 22px;
+}
+
+/* Marquee ticker */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 28s linear infinite;
+  will-change: transform;
+}
+
+/* Slow-spinning circular badge */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spin-slow {
+  animation: spin-slow 18s linear infinite;
+}
+
+/* Pulsing availability dot */
+@keyframes pulse-dot {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(199, 51, 27, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(199, 51, 27, 0);
+  }
+}
+.pulse-dot {
+  animation: pulse-dot 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track,
+  .spin-slow,
+  .pulse-dot {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
 }
