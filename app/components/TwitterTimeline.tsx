@@ -1,18 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
-
-declare global {
-  interface Window {
-    twttr?: {
-      widgets: {
-        load: (element?: HTMLElement | null) => void;
-        bind: (event: string, callback: (event: { target: HTMLElement }) => void) => void;
-      };
-    };
-  }
-}
+import { FALLBACK_POSTS, type XPost } from "./x-posts-data";
 
 export function XLogo({ className }: { className?: string }) {
   return (
@@ -22,63 +12,44 @@ export function XLogo({ className }: { className?: string }) {
   );
 }
 
+function formatDate(iso: string | null): string | null {
+  if (!iso) return null;
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return null;
+  return date.toLocaleDateString("en-IN", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "Asia/Kolkata",
+  });
+}
+
 /**
- * Official X embedded timeline for @manabsays, lazy-loaded when the section
- * approaches the viewport. A designed fallback card sits underneath and stays
- * visible if X's widget script is blocked (ad-blockers) or fails to render,
- * so the section never looks broken or empty.
+ * Recent @manabsays posts as native cards in the site's editorial identity.
+ *
+ * The old X timeline iframe rendered blank (X serves an empty/login-walled
+ * frame to many visitors, and the fallback hid as soon as any iframe
+ * existed). Now last-known posts render immediately — including in
+ * server-rendered HTML — and /api/x-posts swaps in live posts when X's
+ * syndication endpoint allows the fetch. The section can never be blank.
  */
 export default function TwitterTimeline() {
-  const frameRef = useRef<HTMLDivElement>(null);
-  const [rendered, setRendered] = useState(false);
+  const [posts, setPosts] = useState<XPost[]>(FALLBACK_POSTS);
 
   useEffect(() => {
-    const frame = frameRef.current;
-    if (!frame) return;
-    let started = false;
-    let observer: IntersectionObserver | null = null;
-    let poll: number | undefined;
-
-    const start = () => {
-      if (started) return;
-      started = true;
-      observer?.disconnect();
-
-      const loadWidgets = () => {
-        window.twttr?.widgets.load(frame);
-        // The widget replaces the anchor with an iframe when it renders.
-        poll = window.setInterval(() => {
-          if (frame.querySelector("iframe")) {
-            setRendered(true);
-            window.clearInterval(poll);
-          }
-        }, 400);
-        window.setTimeout(() => window.clearInterval(poll), 15000);
-      };
-
-      if (window.twttr?.widgets) {
-        loadWidgets();
-        return;
-      }
-      const script = document.createElement("script");
-      script.src = "https://platform.twitter.com/widgets.js";
-      script.async = true;
-      script.charset = "utf-8";
-      script.onload = loadWidgets;
-      // onerror: fallback card simply stays visible.
-      document.body.appendChild(script);
-    };
-
-    observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) start();
-      },
-      { rootMargin: "600px 0px" },
-    );
-    observer.observe(frame);
+    let cancelled = false;
+    fetch("/api/x-posts")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { posts?: XPost[] } | null) => {
+        if (!cancelled && data?.posts && data.posts.length > 0) {
+          setPosts(data.posts);
+        }
+      })
+      .catch(() => {
+        // Keep the last-known posts already on screen.
+      });
     return () => {
-      observer?.disconnect();
-      window.clearInterval(poll);
+      cancelled = true;
     };
   }, []);
 
@@ -88,47 +59,62 @@ export default function TwitterTimeline() {
         aria-hidden="true"
         className="absolute -inset-0 translate-x-3 translate-y-3 border-2 border-ink bg-vermilion sm:translate-x-4 sm:translate-y-4"
       />
-      <div
-        ref={frameRef}
-        className="relative min-h-[600px] overflow-hidden border-2 border-ink bg-cream shadow-[8px_8px_0_0_var(--color-gold)]"
-      >
-        {!rendered && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 px-6 text-center">
-            <span className="flex h-16 w-16 items-center justify-center border-2 border-ink bg-ink text-cream shadow-[5px_5px_0_0_var(--color-vermilion)]">
-              <XLogo className="h-7 w-7" />
-            </span>
-            <p className="font-serif text-2xl font-bold italic sm:text-3xl">
-              Science, animals, movies &amp; music —
-            </p>
-            <p className="max-w-md leading-relaxed text-ink/70">
-              Notes and reactions from Guwahati, posted as they happen.
-              Recent posts load here; if your browser blocks X embeds, the
-              timeline is one tap away.
-            </p>
-            <a
-              href="https://x.com/manabsays"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-2 inline-flex items-center gap-2 border-2 border-ink bg-vermilion px-6 py-3.5 font-mono text-sm font-semibold tracking-[0.12em] text-cream uppercase shadow-[6px_6px_0_0_var(--color-ink)] transition-all hover:-translate-y-0.5 hover:shadow-[8px_8px_0_0_var(--color-ink)]"
-            >
-              <XLogo className="h-4 w-4" />
-              Follow @manabsays
-              <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
-            </a>
-          </div>
-        )}
-        <a
-          className="twitter-timeline block h-0 overflow-hidden opacity-0"
-          href="https://twitter.com/manabsays?ref_src=twsrc%5Etfw"
-          data-height="600"
-          data-theme="light"
-          data-chrome="noheader nofooter noborders transparent"
-          data-dnt="true"
-          data-tweet-limit="5"
-          aria-label="Recent posts by @manabsays on X"
-        >
-          Posts by @manabsays
-        </a>
+      <div className="relative border-2 border-ink bg-cream p-4 shadow-[8px_8px_0_0_var(--color-gold)] sm:p-6">
+        <p className="mb-4 flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.25em] uppercase">
+          <XLogo className="h-3.5 w-3.5" />
+          @manabsays on X
+        </p>
+        <ul className="space-y-4">
+          {posts.map((post) => {
+            const date = formatDate(post.date);
+            return (
+              <li key={post.id}>
+                <a
+                  href={post.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group block border-2 border-ink bg-cream p-4 shadow-[5px_5px_0_0_var(--color-ink)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[7px_7px_0_0_var(--color-vermilion)] focus-visible:-translate-y-0.5 focus-visible:shadow-[7px_7px_0_0_var(--color-vermilion)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-5"
+                >
+                  <span className="flex items-baseline justify-between gap-3">
+                    <span className="font-mono text-xs font-semibold tracking-[0.15em] uppercase">
+                      manab jyoti sarmah{" "}
+                      <span className="text-ink/55 normal-case">@manabsays</span>
+                    </span>
+                    {date && (
+                      <time
+                        dateTime={post.date ?? undefined}
+                        className="shrink-0 font-mono text-xs text-ink/55"
+                      >
+                        {date}
+                      </time>
+                    )}
+                  </span>
+                  <span className="mt-2 block leading-relaxed whitespace-pre-wrap text-ink/90">
+                    {post.text}
+                  </span>
+                  <span className="mt-3 inline-flex items-center gap-1 font-mono text-xs font-bold tracking-[0.15em] text-vermilion uppercase">
+                    View on X
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
+                    />
+                  </span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+        <p className="mt-5 text-center">
+          <a
+            href="https://x.com/manabsays"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 font-mono text-sm font-bold tracking-[0.15em] uppercase underline decoration-vermilion decoration-2 underline-offset-6 transition-opacity hover:opacity-75"
+          >
+            More posts on X
+            <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+          </a>
+        </p>
       </div>
     </div>
   );

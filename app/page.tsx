@@ -850,7 +850,7 @@ export default function Portfolio() {
                   >
                     @manabsays
                   </a>
-                  , live from X.
+                  , straight from X.
                 </p>
                 <p className="mt-8">
                   <a
