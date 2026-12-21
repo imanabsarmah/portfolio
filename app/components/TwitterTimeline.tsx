@@ -118,7 +118,7 @@ export default function TwitterTimeline() {
           </div>
         )}
         <a
-          className="twitter-timeline"
+          className="twitter-timeline block h-0 overflow-hidden opacity-0"
           href="https://twitter.com/manabsays?ref_src=twsrc%5Etfw"
           data-height="600"
           data-theme="light"
