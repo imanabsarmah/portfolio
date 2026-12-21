@@ -54,20 +54,13 @@ export const metadata: Metadata = {
     siteName: "Manabjyoti Sarmah",
     title: "Manabjyoti Sarmah — Education Systems, Design & Stories from the Northeast",
     description,
-    images: [
-      {
-        url: "/profile.jpg",
-        width: 2769,
-        height: 2769,
-        alt: "Portrait of Manabjyoti Sarmah",
-      },
-    ],
+    // og:image / twitter:image come from app/opengraph-image.tsx and
+    // app/twitter-image.tsx (1200×630 share card).
   },
   twitter: {
     card: "summary_large_image",
     title: "Manabjyoti Sarmah — Education Systems, Design & Stories from the Northeast",
     description,
-    images: ["/profile.jpg"],
   },
   robots: { index: true, follow: true },
 };
