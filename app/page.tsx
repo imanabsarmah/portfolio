@@ -20,6 +20,7 @@ import {
   Wrench,
 } from "lucide-react";
 import ProjectsSection from "./components/ProjectsSection";
+import TwitterTimeline, { XLogo } from "./components/TwitterTimeline";
 import {
   Counter,
   EASE,
@@ -38,6 +39,7 @@ const WHATSAPP = "https://wa.me/918723088121";
 const socials = [
   { label: "GitHub", href: "https://github.com/imanabsarmah" },
   { label: "Instagram", href: "https://instagram.com/manabsarmah" },
+  { label: "X", href: "https://x.com/manabsays" },
   { label: "LinkedIn", href: "https://linkedin.com/in/imanabsarmah" },
 ];
 
@@ -393,6 +395,7 @@ export default function Portfolio() {
                         aria-label={`${social.label} (opens in a new tab)`}
                         className="inline-flex items-center gap-1 font-mono text-sm font-semibold tracking-[0.15em] uppercase underline decoration-vermilion decoration-2 underline-offset-5 transition-all hover:-translate-y-0.5 hover:text-vermilion-deep"
                       >
+                        {social.label === "X" && <XLogo className="h-3.5 w-3.5" />}
                         {social.label}
                         <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
                       </a>
@@ -822,6 +825,53 @@ export default function Portfolio() {
           </div>
         </section>
 
+        {/* ── On X / recent posts ──────────────────────────────── */}
+        <section id="on-x" aria-labelledby="on-x-heading" className="paper scroll-mt-24 border-t-2 border-ink">
+          <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 md:py-28 lg:px-12">
+            <Reveal>
+              <SectionHeading number="05" label="On X · @manabsays" id="on-x-heading">
+                Recent posts,{" "}
+                <span className="font-serif font-semibold normal-case italic text-vermilion">
+                  as they happen.
+                </span>
+              </SectionHeading>
+            </Reveal>
+            <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
+              <Reveal>
+                <p className="max-w-xl text-lg leading-relaxed text-ink/80">
+                  Science, animals, movies and music — short notes and
+                  reactions from Guwahati, between the school systems and the
+                  stories. The latest from{" "}
+                  <a
+                    href="https://x.com/manabsays"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold underline decoration-vermilion decoration-2 underline-offset-4 transition-opacity hover:opacity-75"
+                  >
+                    @manabsays
+                  </a>
+                  , live from X.
+                </p>
+                <p className="mt-8">
+                  <a
+                    href="https://x.com/manabsays"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 border-2 border-ink bg-ink px-6 py-3.5 font-mono text-sm font-semibold tracking-[0.12em] text-cream uppercase shadow-[6px_6px_0_0_var(--color-vermilion)] transition-all hover:-translate-y-0.5 hover:shadow-[8px_8px_0_0_var(--color-vermilion)]"
+                  >
+                    <XLogo className="h-4 w-4" />
+                    Follow @manabsays
+                    <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+                  </a>
+                </p>
+              </Reveal>
+              <Reveal delay={0.08}>
+                <TwitterTimeline />
+              </Reveal>
+            </div>
+          </div>
+        </section>
+
         {/* ── Contact ──────────────────────────────────────────── */}
         <section
           id="contact"
@@ -831,7 +881,7 @@ export default function Portfolio() {
           <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 md:py-28 lg:px-12">
             <Reveal>
               <p className="font-mono text-xs font-semibold tracking-[0.3em] uppercase">
-                05 — Contact
+                06 — Contact
               </p>
               <h2
                 id="contact-heading"
@@ -920,6 +970,7 @@ export default function Portfolio() {
                   aria-label={`${social.label} (opens in a new tab)`}
                   className="inline-flex items-center gap-1 font-mono text-sm font-semibold tracking-[0.15em] uppercase underline decoration-vermilion decoration-2 underline-offset-5 transition-all hover:-translate-y-0.5 hover:text-gold"
                 >
+                  {social.label === "X" && <XLogo className="h-3.5 w-3.5" />}
                   {social.label}
                   <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
                 </a>
