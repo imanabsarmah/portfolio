@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import {
@@ -40,7 +41,7 @@ const socials = [
   { label: "GitHub", href: "https://github.com/imanabsarmah" },
   { label: "Instagram", href: "https://instagram.com/manabsarmah" },
   { label: "X", href: "https://x.com/manabsays" },
-  { label: "LinkedIn", href: "https://linkedin.com/in/imanabsarmah" },
+  { label: "LinkedIn", href: "https://linkedin.com/in/manabsarmah" },
 ];
 
 const worlds = [
@@ -187,11 +188,11 @@ function Reveal({
   const reduceMotion = useReducedMotion();
   return (
     <motion.div
-      initial={reduceMotion ? false : { opacity: 0, y: 44, scale: 0.985 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.75, delay, ease: EASE }}
-      className={className}
+      initial={reduceMotion ? false : { opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-20px" }}
+      transition={{ duration: 0.6, delay: Math.min(delay, 0.12), ease: EASE }}
+      className={`reveal-fade ${className ?? ""}`}
     >
       {children}
     </motion.div>
@@ -217,8 +218,8 @@ function SectionHeading({
       <motion.p
         initial={reduceMotion ? false : { opacity: 0, x: -24 }}
         whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true, margin: "-60px" }}
-        transition={{ duration: 0.6, ease: EASE }}
+        viewport={{ once: true, margin: "-20px" }}
+        transition={{ duration: 0.5, ease: EASE }}
         className={`flex items-center gap-3 font-mono text-xs font-semibold tracking-[0.3em] uppercase ${
           dark ? "text-gold" : "text-vermilion-deep"
         }`}
@@ -228,7 +229,7 @@ function SectionHeading({
           aria-hidden="true"
           initial={reduceMotion ? false : { scaleX: 0 }}
           whileInView={{ scaleX: 1 }}
-          viewport={{ once: true, margin: "-60px" }}
+          viewport={{ once: true, margin: "-20px" }}
           transition={{ duration: 0.9, delay: 0.15, ease: EASE }}
           className={`hidden h-0.5 w-14 origin-left min-[480px]:block sm:w-24 ${dark ? "bg-gold" : "bg-vermilion"}`}
         />
@@ -246,6 +247,15 @@ function SectionHeading({
 export default function Portfolio() {
   const reduceMotion = useReducedMotion();
   const year = new Date().getFullYear();
+  // Keep the floating WhatsApp button out of the hero on phones, where it
+  // would sit over the social links; it appears once the hero is scrolled past.
+  const [pastHero, setPastHero] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setPastHero(window.scrollY > 560);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
     <div className="min-h-screen bg-cream text-ink">
@@ -261,7 +271,7 @@ export default function Portfolio() {
       <header className="sticky top-0 z-50 border-b-2 border-ink bg-cream/95 backdrop-blur-sm">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8 lg:px-12">
           <a href="#top" className="min-w-0 leading-none">
-            <span className="block truncate text-[0.9rem] font-black tracking-tight whitespace-nowrap uppercase min-[400px]:text-base lg:text-lg">
+            <span className="block truncate text-[0.78rem] font-black tracking-tight whitespace-nowrap uppercase min-[400px]:text-base lg:text-lg">
               Manabjyoti Sarmah
             </span>
             <span className="mt-1 hidden font-mono text-[0.62rem] tracking-[0.25em] whitespace-nowrap text-ink/65 uppercase lg:block">
@@ -281,8 +291,18 @@ export default function Portfolio() {
                 </a>
               </li>
               <li>
+                <a href="#book" className="link-sweep transition-colors hover:text-vermilion-deep">
+                  Book
+                </a>
+              </li>
+              <li>
                 <a href="#services" className="link-sweep transition-colors hover:text-vermilion-deep">
                   Services
+                </a>
+              </li>
+              <li>
+                <a href="#now-building" className="link-sweep transition-colors hover:text-vermilion-deep">
+                  Building
                 </a>
               </li>
             </ul>
@@ -295,6 +315,26 @@ export default function Portfolio() {
             </a>
           </nav>
         </div>
+        {/* Compact section nav for phones */}
+        <nav aria-label="Sections" className="border-t border-ink/15 md:hidden">
+          <ul className="flex items-center gap-5 overflow-x-auto px-5 py-2.5 font-mono text-[0.68rem] font-semibold tracking-[0.15em] whitespace-nowrap uppercase [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {[
+              ["Worlds", "#worlds"],
+              ["Book", "#book"],
+              ["Work", "#projects"],
+              ["Services", "#services"],
+              ["Building", "#now-building"],
+              ["Field notes", "#gallery"],
+              ["On X", "#on-x"],
+            ].map(([label, href]) => (
+              <li key={href}>
+                <a href={href} className="link-sweep py-1 transition-colors hover:text-vermilion-deep">
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </header>
 
       <main id="main">
@@ -484,7 +524,7 @@ export default function Portfolio() {
             <Reveal className="mt-16">
             <dl className="grid grid-cols-1 border-2 border-ink bg-cream shadow-[8px_8px_0_0_var(--color-ink)] transition-shadow duration-500 hover:shadow-[12px_12px_0_0_var(--color-vermilion)] sm:grid-cols-3">
               {[
-                { value: 9, suffix: "+", label: "Years of experience" },
+                { value: 7, suffix: "+", label: "Years of experience" },
                 { value: 50, suffix: "+", label: "Creative projects" },
                 { value: 4, suffix: "", label: "Worlds, one desk — school, platform, book, climate" },
               ].map((stat, i) => (
@@ -589,7 +629,7 @@ export default function Portfolio() {
 
 
         {/* ── Book spotlight ───────────────────────────────────── */}
-        <section aria-labelledby="book-heading" className="border-t-2 border-ink bg-cream">
+        <section id="book" aria-labelledby="book-heading" className="scroll-mt-24 border-t-2 border-ink bg-cream">
           <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 sm:px-8 md:py-28 lg:grid-cols-[auto_1fr] lg:gap-20 lg:px-12">
             <Reveal>
               <Parallax distance={30}>
@@ -648,14 +688,27 @@ export default function Portfolio() {
                   href="https://store.pothi.com/book/manabjyoti-sarmah-the-dashavatara-the-complete-guide-vishnus-ten-avatars/"
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label="Buy The Dashavatara paperback for ₹580 on Pothi.com (opens in a new tab)"
                   className="inline-flex items-center gap-2 border-2 border-ink bg-vermilion px-7 py-4 font-mono text-sm font-bold tracking-[0.15em] text-cream uppercase shadow-[6px_6px_0_0_var(--color-ink)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[9px_9px_0_0_var(--color-ink)]"
                 >
-                  Buy on Pothi.com
+                  Paperback · ₹580
                   <ArrowUpRight aria-hidden="true" className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
                 </a>
                 </Magnetic>
-                <p className="font-mono text-xs tracking-[0.15em] text-ink/65 uppercase">
-                  Paperback · 241 pages · ₹580 · Ships within India
+                <Magnetic>
+                <a
+                  href="https://store.pothi.com/book/manabjyoti-sarmah-the-dashavatara-the-complete-guide-vishnus-ten-avatars/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Buy The Dashavatara eBook for ₹350 on Pothi.com (opens in a new tab)"
+                  className="inline-flex items-center gap-2 border-2 border-ink bg-cream px-7 py-4 font-mono text-sm font-bold tracking-[0.15em] uppercase shadow-[6px_6px_0_0_var(--color-gold)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[9px_9px_0_0_var(--color-gold)]"
+                >
+                  eBook · ₹350
+                  <ArrowUpRight aria-hidden="true" className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+                </a>
+                </Magnetic>
+                <p className="w-full font-mono text-xs tracking-[0.15em] text-ink/65 uppercase">
+                  241 pages · Paperback ships within India · Both formats on Pothi.com
                 </p>
               </div>
             </Reveal>
@@ -739,6 +792,90 @@ export default function Portfolio() {
           </div>
         </section>
 
+        {/* ── Now building ─────────────────────────────────────── */}
+        <section id="now-building" aria-labelledby="now-building-heading" className="scroll-mt-24 border-t-2 border-ink bg-cream">
+          <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 md:py-24 lg:px-12">
+            <Reveal>
+              <p className="flex items-center gap-3 font-mono text-xs font-semibold tracking-[0.3em] text-vermilion-deep uppercase">
+                Now building · Daily, in public
+                <span aria-hidden="true" className="hidden h-0.5 w-14 bg-vermilion min-[480px]:block sm:w-24" />
+              </p>
+              <h2 id="now-building-heading" className="mt-3 text-[clamp(2.35rem,10.5vw,3rem)] leading-[1.02] font-black tracking-tight uppercase sm:text-6xl">
+                <MaskedLine>
+                  Two new desks,{" "}
+                  <span className="font-serif font-semibold normal-case italic text-vermilion">
+                    same curiosity.
+                  </span>
+                </MaskedLine>
+              </h2>
+            </Reveal>
+            <div className="mt-12 grid gap-5 lg:grid-cols-2">
+              <Reveal className="h-full">
+                <article className="flex h-full flex-col border-2 border-ink bg-vermilion p-6 text-cream shadow-[6px_6px_0_0_var(--color-ink)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[10px_10px_0_0_var(--color-ink)] sm:p-8">
+                  <p className="flex items-center gap-3 font-mono text-[0.7rem] font-semibold tracking-[0.25em] uppercase">
+                    <Clapperboard aria-hidden="true" className="h-5 w-5 text-gold" />
+                    Animated explainers · Daily
+                  </p>
+                  <h3 className="mt-4 font-serif text-3xl font-bold tracking-tight sm:text-4xl">LemmeXplain</h3>
+                  <p className="mt-3 flex-1 leading-relaxed text-cream/90">
+                    Fully animated short explainers on trending topics —
+                    science, movies, music and whatever the day brings —
+                    made daily for a worldwide audience.
+                  </p>
+                  <ul aria-label="LemmeXplain channels" className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+                    {[
+                      ["Instagram", "https://www.instagram.com/lemmexplaindaily/"],
+                      ["YouTube", "https://youtube.com/@lemmexplaindaily"],
+                      ["Facebook", "https://www.facebook.com/lemmexplaindaily"],
+                    ].map(([label, href]) => (
+                      <li key={label}>
+                        <a
+                          href={href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`LemmeXplain on ${label} (opens in a new tab)`}
+                          className="inline-flex items-center gap-1 font-mono text-sm font-semibold tracking-[0.15em] uppercase underline decoration-gold decoration-2 underline-offset-5 transition-all hover:-translate-y-0.5"
+                        >
+                          {label}
+                          <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              </Reveal>
+              <Reveal delay={0.08} className="h-full">
+                <article className="flex h-full flex-col border-2 border-ink bg-ink p-6 text-cream shadow-[6px_6px_0_0_var(--color-gold)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[10px_10px_0_0_var(--color-gold)] sm:p-8">
+                  <p className="flex items-center gap-3 font-mono text-[0.7rem] font-semibold tracking-[0.25em] text-gold uppercase">
+                    <BookOpen aria-hidden="true" className="h-5 w-5" />
+                    Mahabharata · Daily
+                  </p>
+                  <h3 className="mt-4 font-serif text-3xl font-bold tracking-tight sm:text-4xl">Mahabharat Katha Daily</h3>
+                  <p className="mt-3 flex-1 leading-relaxed text-cream/85">
+                    One Mahabharata topic a day — the stories, the people and
+                    the questions behind them, told in a Hindi voice with
+                    English captions.
+                  </p>
+                  <ul aria-label="Mahabharat Katha Daily channels" className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+                    <li>
+                      <a
+                        href="https://www.instagram.com/mahabharatkathadaily/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Mahabharat Katha Daily on Instagram (opens in a new tab)"
+                        className="inline-flex items-center gap-1 font-mono text-sm font-semibold tracking-[0.15em] uppercase underline decoration-gold decoration-2 underline-offset-5 transition-all hover:-translate-y-0.5 hover:text-gold"
+                      >
+                        Instagram
+                        <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+                      </a>
+                    </li>
+                  </ul>
+                </article>
+              </Reveal>
+            </div>
+          </div>
+        </section>
+
         {/* ── Manifesto ────────────────────────────────────────── */}
         <section aria-label="Working philosophy" className="paper">
           <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 md:py-28 lg:px-12">
@@ -781,15 +918,15 @@ export default function Portfolio() {
                 night in Guwahati. Tap any frame to see the original post on Instagram.
               </p>
             </Reveal>
-            <div className="columns-2 gap-3.5 min-[480px]:gap-5 md:columns-3 xl:columns-4 [&>*]:mb-3.5 min-[480px]:[&>*]:mb-5">
+            <div className="grid grid-cols-2 gap-3.5 min-[480px]:gap-5 lg:grid-cols-4">
               {gallery.map((photo, i) => (
-                <Reveal key={photo.src} delay={(i % 4) * 0.06} className="break-inside-avoid">
+                <Reveal key={photo.src} delay={(i % 4) * 0.06} className="h-full">
                   <a
                     href={photo.href}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${photo.place} — view on Instagram (opens in a new tab)`}
-                    className={`group block border-2 border-ink bg-cream p-2 pb-3 shadow-[5px_5px_0_0_var(--color-ink)] transition-all duration-500 ease-out hover:z-10 hover:-translate-y-1.5 hover:rotate-0 hover:scale-[1.02] hover:shadow-[10px_10px_0_0_var(--color-vermilion)] focus-visible:rotate-0 active:scale-[0.98] sm:p-2.5 sm:shadow-[6px_6px_0_0_var(--color-ink)] ${i % 2 ? "rotate-[0.7deg]" : "-rotate-[0.7deg]"}`}
+                    className={`group flex h-full flex-col border-2 border-ink bg-cream p-2 pb-3 shadow-[5px_5px_0_0_var(--color-ink)] transition-all duration-500 ease-out hover:z-10 hover:-translate-y-1.5 hover:rotate-0 hover:scale-[1.02] hover:shadow-[10px_10px_0_0_var(--color-vermilion)] focus-visible:rotate-0 active:scale-[0.98] sm:p-2.5 sm:shadow-[6px_6px_0_0_var(--color-ink)] ${i % 2 ? "rotate-[0.7deg]" : "-rotate-[0.7deg]"}`}
                   >
                     <span className="block overflow-hidden">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -797,7 +934,7 @@ export default function Portfolio() {
                       src={photo.src}
                       alt={`Instagram photo by Manabjyoti Sarmah — ${photo.place}`}
                       loading="lazy"
-                      className={`block w-full border border-ink/20 object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06] ${photo.tall ? "aspect-[3/4]" : "aspect-[4/3]"}`}
+                      className="block aspect-[4/5] w-full border border-ink/20 object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
                     />
                     </span>
                     <span className="mt-3 flex items-baseline justify-between gap-2 px-1">
@@ -830,9 +967,9 @@ export default function Portfolio() {
           <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 md:py-28 lg:px-12">
             <Reveal>
               <SectionHeading number="05" label="On X · @manabsays" id="on-x-heading">
-                Recent posts,{" "}
+                Notes from{" "}
                 <span className="font-serif font-semibold normal-case italic text-vermilion">
-                  as they happen.
+                  @manabsays.
                 </span>
               </SectionHeading>
             </Reveal>
@@ -841,7 +978,7 @@ export default function Portfolio() {
                 <p className="max-w-xl text-lg leading-relaxed text-ink/80">
                   Science, animals, movies and music — short notes and
                   reactions from Guwahati, between the school systems and the
-                  stories. The latest from{" "}
+                  stories. A few selected notes from{" "}
                   <a
                     href="https://x.com/manabsays"
                     target="_blank"
@@ -850,7 +987,8 @@ export default function Portfolio() {
                   >
                     @manabsays
                   </a>
-                  , straight from X.
+                  {" "}are below, with their dates — follow along there for
+                  the newest.
                 </p>
                 <p className="mt-8">
                   <a
@@ -986,17 +1124,21 @@ export default function Portfolio() {
 
       {/* Floating WhatsApp */}
       <motion.a
-        initial={reduceMotion ? false : { opacity: 0, y: 32, scale: 0.9 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
+        initial={reduceMotion ? false : { y: 32, scale: 0.9 }}
+        animate={{ y: 0, scale: 1 }}
         transition={{ duration: 0.7, delay: 1.15, ease: EASE }}
         href={WHATSAPP}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with Manabjyoti Sarmah on WhatsApp (opens in a new tab)"
-        className="float-soft fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 inline-flex items-center gap-2 border-2 border-ink bg-gold px-3.5 py-3 font-mono text-xs font-bold tracking-[0.15em] text-ink uppercase shadow-[5px_5px_0_0_var(--color-ink)] transition-shadow hover:shadow-[7px_7px_0_0_var(--color-ink)] active:shadow-[2px_2px_0_0_var(--color-ink)] sm:right-5 sm:px-4"
+        className={`float-soft fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 inline-flex items-center gap-2 border-2 border-ink bg-gold px-3 py-3 font-mono text-xs font-bold tracking-[0.15em] text-ink uppercase shadow-[5px_5px_0_0_var(--color-ink)] transition-all duration-300 hover:shadow-[7px_7px_0_0_var(--color-ink)] active:shadow-[2px_2px_0_0_var(--color-ink)] sm:right-5 sm:px-4 ${
+          pastHero
+            ? "max-sm:translate-y-0 max-sm:opacity-100"
+            : "max-sm:pointer-events-none max-sm:translate-y-4 max-sm:opacity-0"
+        }`}
       >
         <MessageCircle aria-hidden="true" className="h-5 w-5" />
-        WhatsApp
+        <span className="hidden sm:inline">WhatsApp</span>
       </motion.a>
     </div>
   );
