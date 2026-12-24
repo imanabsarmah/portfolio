@@ -41,7 +41,7 @@ export default function ProjectsSection() {
             <motion.p
               initial={reduceMotion ? false : { opacity: 0, x: -24 }}
               whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
+              viewport={{ once: true, margin: "-20px" }}
               transition={{ duration: 0.6, ease: EASE }}
               className="flex items-center gap-3 font-mono text-xs font-semibold tracking-[0.3em] text-vermilion-deep uppercase"
             >
@@ -50,7 +50,7 @@ export default function ProjectsSection() {
                 aria-hidden="true"
                 initial={reduceMotion ? false : { scaleX: 0 }}
                 whileInView={{ scaleX: 1 }}
-                viewport={{ once: true, margin: "-60px" }}
+                viewport={{ once: true, margin: "-20px" }}
                 transition={{ duration: 0.9, delay: 0.15, ease: EASE }}
                 className="hidden h-0.5 w-14 origin-left bg-vermilion min-[480px]:block sm:w-24"
               />
@@ -81,7 +81,7 @@ export default function ProjectsSection() {
               key={project.id}
               initial={reduceMotion ? false : { opacity: 0, y: 44, rotate: index % 2 ? 1 : -1 }}
               whileInView={{ opacity: 1, y: 0, rotate: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
+              viewport={{ once: true, margin: "-20px" }}
               transition={{ duration: 0.75, delay: (index % 2) * 0.1, ease: EASE }}
               className="group relative flex flex-col overflow-hidden border-2 border-ink bg-cream p-6 shadow-[6px_6px_0_0_var(--color-ink)] transition-all duration-300 hover:-translate-x-0.5 hover:-translate-y-1.5 hover:shadow-[11px_11px_0_0_var(--color-vermilion)] active:translate-y-0 sm:p-8"
             >

@@ -57,17 +57,17 @@ export function MaskedLine({
   const ref = useRef<HTMLSpanElement>(null);
   // Observe the mask itself: the clipped line inside would never
   // register as intersecting while translated out of view.
-  const inView = useInView(ref, { once: true, margin: "-40px" });
+  const inView = useInView(ref, { once: true, margin: "0px" });
   return (
     <span
       ref={ref}
       className={`block overflow-hidden pb-[0.08em] -mb-[0.08em] ${className ?? ""}`}
     >
       <motion.span
-        className="block will-change-transform"
+        className="reveal-mask block will-change-transform"
         initial={reduceMotion ? false : { y: "112%" }}
         animate={inView || reduceMotion ? { y: 0 } : undefined}
-        transition={{ duration: 0.85, delay, ease: EASE }}
+        transition={{ duration: 0.6, delay: Math.min(delay, 0.12), ease: EASE }}
       >
         {children}
       </motion.span>
@@ -94,11 +94,11 @@ export function WordReveal({
             return (
               <motion.span
                 key={w}
-                className="inline-block will-change-transform"
-                initial={reduceMotion ? false : { opacity: 0, y: "0.35em", rotate: 1.5 }}
-                whileInView={{ opacity: 1, y: 0, rotate: 0 }}
-                viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.55, delay: i * 0.035, ease: EASE }}
+                className="reveal-fade inline-block will-change-transform"
+                initial={reduceMotion ? false : { opacity: 0, y: "0.2em" }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-20px" }}
+                transition={{ duration: 0.45, delay: Math.min(i * 0.02, 0.5), ease: EASE }}
               >
                 {word}
                 {w < segment.text.split(" ").length - 1 ? " " : ""}
@@ -117,7 +117,9 @@ export function Counter({ value, suffix = "" }: { value: number; suffix?: string
   const reduceMotion = useReducedMotion();
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-40px" });
-  const [display, setDisplay] = useState(reduceMotion ? value : 0);
+  // Server-render the final value so no-JS visitors, search engines and
+  // screen readers see the real number; the count-up animates on top.
+  const [display, setDisplay] = useState(value);
 
   useEffect(() => {
     if (!inView || reduceMotion) return;
@@ -125,14 +127,17 @@ export function Counter({ value, suffix = "" }: { value: number; suffix?: string
       duration: 1.4,
       ease: [0.16, 1, 0.3, 1],
       onUpdate: (v) => setDisplay(Math.round(v)),
+      onComplete: () => setDisplay(value),
     });
     return () => controls.stop();
   }, [inView, value, reduceMotion]);
 
   return (
-    <span ref={ref}>
-      {reduceMotion ? value : display}
-      {suffix}
+    <span ref={ref} aria-label={`${value}${suffix}`}>
+      <span aria-hidden="true">
+        {reduceMotion ? value : display}
+        {suffix}
+      </span>
     </span>
   );
 }

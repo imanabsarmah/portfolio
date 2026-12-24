@@ -71,6 +71,72 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://manab.vercel.app/#person",
+      name: "Manabjyoti Sarmah",
+      url: "https://manab.vercel.app",
+      jobTitle:
+        "Examination In-Charge and IT & Communication Coordinator",
+      description,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Guwahati",
+        addressRegion: "Assam",
+        addressCountry: "IN",
+      },
+      worksFor: {
+        "@type": "Organization",
+        name: "Kaziranga English Academy",
+      },
+      sameAs: [
+        "https://github.com/imanabsarmah",
+        "https://instagram.com/manabsarmah",
+        "https://x.com/manabsays",
+        "https://linkedin.com/in/manabsarmah",
+      ],
+    },
+    {
+      "@type": "Book",
+      "@id": "https://manab.vercel.app/#the-dashavatara",
+      name: "The Dashavatara – The Complete Guide to Vishnu’s Ten Avatars: History, Mythology, Philosophy, and Cultural Legacy",
+      author: { "@id": "https://manab.vercel.app/#person" },
+      isbn: "9798903306558",
+      numberOfPages: 241,
+      inLanguage: "en",
+      bookFormat: ["https://schema.org/Paperback", "https://schema.org/EBook"],
+      offers: [
+        {
+          "@type": "Offer",
+          name: "Paperback",
+          price: 580,
+          priceCurrency: "INR",
+          availability: "https://schema.org/InStock",
+          url: "https://store.pothi.com/book/manabjyoti-sarmah-the-dashavatara-the-complete-guide-vishnus-ten-avatars/",
+        },
+        {
+          "@type": "Offer",
+          name: "eBook",
+          price: 350,
+          priceCurrency: "INR",
+          availability: "https://schema.org/InStock",
+          url: "https://store.pothi.com/book/manabjyoti-sarmah-the-dashavatara-the-complete-guide-vishnus-ten-avatars/",
+        },
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://manab.vercel.app/#website",
+      name: "Manabjyoti Sarmah",
+      url: "https://manab.vercel.app",
+      author: { "@id": "https://manab.vercel.app/#person" },
+    },
+  ],
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -81,6 +147,12 @@ export default function RootLayout({
       <body
         className={`${archivo.variable} ${fraunces.variable} ${plexMono.variable}`}
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
         {children}
       </body>
     </html>
