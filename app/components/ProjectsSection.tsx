@@ -7,6 +7,17 @@ import { EASE, MaskedLine } from "./motion";
 const projects = [
   {
     id: 1,
+    title: "ADRE 3.0 Prep",
+    description:
+      "Free exam-prep hub for Assam's Grade III & IV direct recruitment — 237 MCQs with explanations, timed mock tests, flashcards, complete syllabus and strategy. No sign-up, works on any phone.",
+    tags: ["HTML", "JavaScript", "EdTech", "Mock Tests"],
+    category: "Education",
+    github: "https://github.com/imanabsarmah/adre3.0",
+    live: "https://imanabsarmah.github.io/adre3.0/",
+    glyph: "3.0",
+  },
+  {
+    id: 2,
     title: "Mark Statement Generator",
     description:
       "Browser-based tool to generate individual student mark statements from a class Excel result sheet. No installation or login required — works entirely offline.",
@@ -17,7 +28,7 @@ const projects = [
     glyph: "A+",
   },
   {
-    id: 2,
+    id: 3,
     title: "Assamese Calendar 2026",
     description:
       "Official GAD Assam holiday list with all 35 gazetted holidays, 39 restricted holidays, Bihu dates, Assamese tithi, and seasonal info — fully offline in the browser.",
