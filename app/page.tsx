@@ -802,14 +802,14 @@ export default function Portfolio() {
               </p>
               <h2 id="now-building-heading" className="mt-3 text-[clamp(2.35rem,10.5vw,3rem)] leading-[1.02] font-black tracking-tight uppercase sm:text-6xl">
                 <MaskedLine>
-                  Two new desks,{" "}
+                  Three new desks,{" "}
                   <span className="font-serif font-semibold normal-case italic text-vermilion">
                     same curiosity.
                   </span>
                 </MaskedLine>
               </h2>
             </Reveal>
-            <div className="mt-12 grid gap-5 lg:grid-cols-2">
+            <div className="mt-12 grid gap-5 lg:grid-cols-3">
               <Reveal className="h-full">
                 <article className="flex h-full flex-col border-2 border-ink bg-vermilion p-6 text-cream shadow-[6px_6px_0_0_var(--color-ink)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[10px_10px_0_0_var(--color-ink)] sm:p-8">
                   <p className="flex items-center gap-3 font-mono text-[0.7rem] font-semibold tracking-[0.25em] uppercase">
@@ -869,6 +869,40 @@ export default function Portfolio() {
                         <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
                       </a>
                     </li>
+                  </ul>
+                </article>
+              </Reveal>
+              <Reveal delay={0.16} className="h-full">
+                <article className="flex h-full flex-col border-2 border-ink bg-gold p-6 text-ink shadow-[6px_6px_0_0_var(--color-vermilion)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[10px_10px_0_0_var(--color-vermilion)] sm:p-8">
+                  <p className="flex items-center gap-3 font-mono text-[0.7rem] font-semibold tracking-[0.25em] uppercase">
+                    <MessageCircle aria-hidden="true" className="h-5 w-5 text-vermilion-deep" />
+                    Assamese GK · Daily
+                  </p>
+                  <h3 className="mt-4 font-serif text-3xl font-bold tracking-tight sm:text-4xl">Kotha Tu Ki</h3>
+                  <p className="mt-3 flex-1 leading-relaxed text-ink/85">
+                    কথাটো কি? — general-knowledge explainers in Assamese,
+                    everyday questions answered in retro cutout-cartoon
+                    style, made for Assam first.
+                  </p>
+                  <ul aria-label="Kotha Tu Ki channels" className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+                    {[
+                      ["Instagram", "https://www.instagram.com/kothatuki/"],
+                      ["YouTube", "https://youtube.com/@kothatuki"],
+                      ["Facebook", "https://www.facebook.com/kothatuki"],
+                    ].map(([label, href]) => (
+                      <li key={label}>
+                        <a
+                          href={href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Kotha Tu Ki on ${label} (opens in a new tab)`}
+                          className="inline-flex items-center gap-1 font-mono text-sm font-semibold tracking-[0.15em] uppercase underline decoration-vermilion decoration-2 underline-offset-5 transition-all hover:-translate-y-0.5"
+                        >
+                          {label}
+                          <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+                        </a>
+                      </li>
+                    ))}
                   </ul>
                 </article>
               </Reveal>
