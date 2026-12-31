@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowDown,
@@ -464,13 +463,14 @@ export default function Portfolio() {
                   >
                     <Parallax distance={26} className="absolute -inset-y-8 inset-x-0">
                       <div className="relative h-full w-full">
-                    <Image
-                      src="/profile.jpg"
-                      alt="Portrait of Manabjyoti Sarmah"
-                      fill
-                      priority
-                      sizes="(max-width: 1024px) 90vw, 420px"
-                      className="scale-[1.12] object-cover object-top"
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src="/profile.svg"
+                      alt="Manabjyoti Sarmah standing before a frozen mountain lake"
+                      width={1080}
+                      height={1080}
+                      fetchPriority="high"
+                      className="absolute inset-0 h-full w-full scale-[1.12] object-cover object-[50%_62%]"
                     />
                       </div>
                     </Parallax>
@@ -488,7 +488,7 @@ export default function Portfolio() {
                     </span>
                     <span className="inline-flex items-center gap-1 font-mono text-[0.65rem] tracking-[0.2em] uppercase">
                       <MapPin aria-hidden="true" className="h-3.5 w-3.5 text-gold" />
-                      Brahmaputra valley
+                      Above the clouds
                     </span>
                   </figcaption>
                 </div>

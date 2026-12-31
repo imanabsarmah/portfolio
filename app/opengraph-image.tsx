@@ -58,10 +58,14 @@ async function loadFonts() {
 
 async function loadPhoto(): Promise<string | null> {
   try {
-    const buf = await readFile(
-      path.join(process.cwd(), "public", "profile.jpg"),
+    // The hero photo ships as an SVG wrapping a base64 JPEG (the repo push
+    // path is text-only); unwrap it for satori, which needs the raw image.
+    const svg = await readFile(
+      path.join(process.cwd(), "public", "profile.svg"),
+      "utf8",
     );
-    return `data:image/jpeg;base64,${buf.toString("base64")}`;
+    const base64 = svg.match(/data:image\/jpeg;base64,([A-Za-z0-9+/=]+)/)?.[1];
+    return base64 ? `data:image/jpeg;base64,${base64}` : null;
   } catch {
     return null;
   }
@@ -191,7 +195,7 @@ export default async function OpengraphImage() {
               width: 396,
               height: 630,
               objectFit: "cover",
-              objectPosition: "center 18%",
+              objectPosition: "center 62%",
             }}
           />
         ) : (
