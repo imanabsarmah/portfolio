@@ -34,6 +34,7 @@ import {
 } from "./components/motion";
 
 const EMAIL = "imanabjyoti@gmail.com";
+const MUSE_EMAIL = "manab@muse.ai";
 const WHATSAPP = "https://wa.me/918723088121";
 
 const socials = [
@@ -1116,6 +1117,24 @@ export default function Portfolio() {
                   {EMAIL}
                 </a>
               </p>
+
+              <div className="mt-12 max-w-2xl border-2 border-cream/40 p-6 sm:p-7">
+                <p className="font-mono text-xs font-semibold tracking-[0.3em] uppercase">
+                  Or write to my AI assistant
+                </p>
+                <p className="mt-3">
+                  <a
+                    href={`mailto:${MUSE_EMAIL}`}
+                    className="link-sweep font-serif text-2xl font-semibold break-all italic underline decoration-gold decoration-2 underline-offset-6 transition-opacity hover:opacity-85 sm:text-[1.7rem]"
+                  >
+                    {MUSE_EMAIL}
+                  </a>
+                </p>
+                <p className="mt-3 leading-relaxed text-cream/85">
+                  Tikhor, my Muse assistant, reads this inbox and brings
+                  anything important to me.
+                </p>
+              </div>
             </Reveal>
           </div>
         </section>
@@ -1151,7 +1170,13 @@ export default function Portfolio() {
           </ul>
           <p className="w-full border-t border-cream/20 pt-5 font-mono text-xs text-cream/55">
             © {year} Manabjyoti Sarmah. Built in Guwahati, on the banks of the
-            Brahmaputra.
+            Brahmaputra.{" "}
+            <a
+              href={`mailto:${MUSE_EMAIL}`}
+              className="underline decoration-vermilion decoration-2 underline-offset-4 transition-colors hover:text-gold"
+            >
+              {MUSE_EMAIL}
+            </a>
           </p>
         </div>
       </footer>
